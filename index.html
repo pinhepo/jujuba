@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jujuba ♥</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #f8e8ff 25%, #ffe8f0 50%, #fff0e8 75%, #f0f8ff 100%);
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Animated background elements */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            animation: float 6s ease-in-out infinite;
+            font-size: 20px;
+        }
+
+        .heart:nth-child(odd) {
+            animation-delay: -2s;
+        }
+
+        .heart:nth-child(even) {
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            top: -10px;
+            width: 6px;
+            height: 6px;
+            background: #ff69b4;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        .confetti:nth-child(2n) { background: #ff1493; animation-delay: -0.5s; }
+        .confetti:nth-child(3n) { background: #ffc0cb; animation-delay: -1s; }
+        .confetti:nth-child(4n) { background: #ffb6c1; animation-delay: -1.5s; }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Main container */
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            max-width: 600px;
+            padding: 40px 20px;
+        }
+
+        .initial-screen {
+            display: block;
+        }
+
+        .surprise-screen {
+            display: none;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #d63384;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #6c5ce7;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .input-container {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 3px solid #ff69b4;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+        }
+
+        .name-input:focus {
+            border-color: #d63384;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .name-input::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Surprise screen styles */
+        .surprise-message {
+            font-size: 2rem;
+            color: #d63384;
+            margin-bottom: 30px;
+            font-family: 'Dancing Script', cursive;
+            line-height: 1.4;
+        }
+
+        .surprise-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from { 
+                opacity: 0; 
+                transform: scale(0.8);
+            }
+            to { 
+                opacity: 1; 
+                transform: scale(1);
+            }
+        }
+
+        /* Sparkle animation */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 2s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1rem; }
+            .surprise-message { font-size: 1.5rem; }
+            .container { padding: 20px 15px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .name-input { font-size: 1rem; padding: 12px 18px; }
+            .surprise-message { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background elements -->
+    <div class="bg-hearts">
+        <!-- Hearts will be generated by JavaScript -->
+    </div>
+
+    <div class="container">
+        <!-- Initial screen with input -->
+        <div class="initial-screen" id="initialScreen">
+            <h1>Oh You Are Here! ♥</h1>
+            <p class="subtitle">A sweet surprise just for you...</p>
+            <div class="input-container">
+                <input 
+                    type="text" 
+                    class="name-input" 
+                    id="nameInput"
+                    placeholder="What's your name, beautiful? 💕"
+                    autocomplete="off"
+                >
+            </div>
+        </div>
+
+        <!-- Surprise screen -->
+        <div class="surprise-screen" id="surpriseScreen">
+            <div class="surprise-message">
+                Julia, just kidding! <br>
+                because...
+            </div>
+            <img 
+                src="https://i.pinimg.com/736x/82/75/cd/8275cda3bcfc349da1311ebf3260dd51.jpg" 
+                alt="You are perfect just the way you are ♥" 
+                class="surprise-image"
+                id="surpriseImage"
+            >
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.querySelector('.bg-hearts');
+            const heartSymbols = ['♥', '♡', '💕', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Create confetti
+        function createConfetti() {
+            const body = document.body;
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                body.appendChild(confetti);
+            }
+        }
+
+        // Create sparkles around the surprise image
+        function createSparkles() {
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Handle input interaction
+        const nameInput = document.getElementById('nameInput');
+        const initialScreen = document.getElementById('initialScreen');
+        const surpriseScreen = document.getElementById('surpriseScreen');
+
+        nameInput.addEventListener('input', function() {
+            // Clear the input
+            this.value = '';
+            
+            // Hide initial screen and show surprise
+            initialScreen.style.display = 'none';
+            surpriseScreen.style.display = 'block';
+            
+            // Add sparkles
+            createSparkles();
+            
+            // Add more confetti for the surprise moment
+            setTimeout(createConfetti, 500);
+        });
+
+        // Prevent any typing by clearing immediately
+        nameInput.addEventListener('keydown', function(e) {
+            // Allow only backspace and delete for better UX
+            if (e.key !== 'Backspace' && e.key !== 'Delete') {
+                setTimeout(() => {
+                    this.value = '';
+                }, 0);
+            }
+        });
+
+        // Initialize background animations
+        window.addEventListener('load', function() {
+            createHearts();
+            createConfetti();
+        });
+
+        // Add some interactive effects
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.98) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '1000';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
